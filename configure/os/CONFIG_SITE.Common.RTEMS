@@ -24,9 +24,13 @@
 #RTEMS_VERSION = 5
 #RTEMS_BASE = /usr/local/vw/rtems/rtems-5.1
 
+USER=$(shell whoami)
+RTEMS_BASE = /home/$(USER)/dev/rtems/6.0/target/rtems
+RTEMS_VERSION = 6
+
 # Cross-compile toolchain in $(RTEMS_TOOLS)/bin
 #
-RTEMS_TOOLS = $(RTEMS_BASE)
+RTEMS_TOOLS = $(RTEMS_BASE)/../../host/$(EPICS_HOST_ARCH)
 
 # Link Generic System loadable objects instead of full executable.
 #
@@ -51,4 +55,5 @@ COMMANDLINE_LIBRARY = EPICS
 # Override the microseconds per tick using
 #
 #OP_SYS_CFLAGS += -DCONFIGURE_MICROSECONDS_PER_TICK=1000
-#
+
+RTEMS_BSD_NETWORKING=yes
